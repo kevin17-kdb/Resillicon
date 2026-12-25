@@ -1,0 +1,105 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+OpenSTA> read_liberty Nangate.lib
+OpenSTA> read_verilog build/h0.v
+OpenSTA> link_design core
+OpenSTA> create_clock -period 10 [get_ports clk]
+OpenSTA> 
+<uction* rdata* flip* force* rf_* ctrl_flip* lane*}]
+OpenSTA> set_output_delay 0.2 -clock clk [all_outputs]
+OpenSTA> report_checks -path_delay max
+Startpoint: _18776_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _18690_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _18776_/CK (DFF_X1)
+   0.12    0.12 v _18776_/Q (DFF_X1)
+   0.06    0.18 v _09674_/ZN (OR2_X1)
+   0.86    1.04 ^ _09716_/ZN (NOR4_X1)
+   0.04    1.08 v _10890_/ZN (AOI222_X1)
+   0.07    1.15 ^ _10891_/ZN (NAND4_X1)
+   0.03    1.18 v _10898_/ZN (NOR3_X1)
+   0.03    1.20 ^ _17363_/ZN (NOR2_X1)
+   0.02    1.22 v _17364_/ZN (AOI211_X1)
+   0.74    1.96 ^ _17365_/ZN (AOI21_X1)
+   0.57    2.53 v primary/_0952_/ZN (INV_X1)
+   0.19    2.72 ^ primary/_1109_/ZN (AOI221_X1)
+   0.03    2.75 v primary/_1111_/ZN (AOI211_X1)
+   0.06    2.81 ^ primary/_1112_/ZN (OAI21_X1)
+   0.03    2.84 v primary/_1113_/ZN (AOI21_X1)
+   0.06    2.90 ^ primary/_1114_/ZN (OAI21_X1)
+   0.03    2.93 v primary/_1115_/ZN (AOI21_X1)
+   0.06    2.99 ^ primary/_1116_/ZN (OAI21_X1)
+   0.03    3.02 v primary/_1117_/ZN (AOI21_X1)
+   0.05    3.07 ^ primary/_1118_/ZN (OAI21_X1)
+   0.03    3.10 v primary/_1119_/ZN (AOI21_X1)
+   0.06    3.16 ^ primary/_1120_/ZN (OAI21_X1)
+   0.03    3.18 v primary/_1121_/ZN (AOI21_X1)
+   0.06    3.24 ^ primary/_1122_/ZN (OAI21_X1)
+   0.03    3.27 v primary/_1123_/ZN (AOI21_X1)
+   0.06    3.33 ^ primary/_1124_/ZN (OAI21_X1)
+   0.03    3.36 v primary/_1125_/ZN (AOI21_X1)
+   0.05    3.41 ^ primary/_1126_/ZN (OAI21_X1)
+   0.03    3.44 v primary/_1127_/ZN (AOI21_X1)
+   0.05    3.49 ^ primary/_1128_/ZN (OAI21_X1)
+   0.03    3.52 v primary/_1129_/ZN (AOI21_X1)
+   0.05    3.58 ^ primary/_1130_/ZN (OAI21_X1)
+   0.03    3.61 v primary/_1131_/ZN (AOI21_X1)
+   0.06    3.66 ^ primary/_1132_/ZN (OAI21_X1)
+   0.03    3.69 v primary/_1133_/ZN (AOI21_X1)
+   0.05    3.75 ^ primary/_1134_/ZN (OAI21_X1)
+   0.03    3.77 v primary/_1135_/ZN (AOI21_X1)
+   0.07    3.84 ^ primary/_1136_/ZN (AOI21_X1)
+   0.04    3.88 v primary/_1138_/ZN (AOI211_X1)
+   0.05    3.93 ^ primary/_1142_/ZN (NOR3_X1)
+   0.03    3.96 v primary/_1145_/ZN (OAI211_X1)
+   0.03    3.99 ^ primary/_1228_/ZN (NAND4_X1)
+   0.02    4.01 v _11076_/Z (XOR2_X1)
+   0.06    4.07 ^ _11077_/ZN (AOI21_X1)
+   0.03    4.10 v _11078_/ZN (OAI22_X1)
+   0.04    4.14 ^ _11082_/ZN (NAND2_X1)
+   0.02    4.16 v _11084_/ZN (AOI21_X1)
+   0.11    4.27 ^ _11124_/ZN (NOR4_X1)
+   0.61    4.88 v _11125_/ZN (AOI21_X1)
+   0.39    5.27 ^ _11126_/ZN (INV_X1)
+   0.03    5.30 v _11248_/ZN (NAND2_X1)
+   2.85    8.15 ^ _16619_/ZN (NOR3_X1)
+   0.08    8.23 ^ _16620_/Z (MUX2_X1)
+   0.00    8.23 ^ _18690_/D (DFF_X1)
+           8.23   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+   0.00   10.00   clock reconvergence pessimism
+          10.00 ^ _18690_/CK (DFF_X1)
+  -0.05    9.95   library setup time
+           9.95   data required time
+---------------------------------------------------------
+           9.95   data required time
+          -8.23   data arrival time
+---------------------------------------------------------
+           1.72   slack (MET)
+
+
+OpenSTA> report_power
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power
+----------------------------------------------------------------
+Sequential             1.58e-03   8.62e-05   1.16e-04   1.78e-03  50.8%
+Combinational          1.18e-03   2.77e-04   2.62e-04   1.72e-03  49.2%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.76e-03   3.63e-04   3.78e-04   3.50e-03 100.0%
+                          78.8%      10.4%      10.8%
+OpenSTA> exit
+Saving command history

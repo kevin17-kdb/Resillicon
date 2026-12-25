@@ -1,0 +1,5 @@
+read_verilog rtl/protection.v verification/proof.v
+prep -top proof -flatten
+techmap
+opt
+write_json build/p.json

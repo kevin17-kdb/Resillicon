@@ -1,0 +1,3 @@
+PASS | Yosys gate miter + CUDD | ok = constant 1
+All data words, 39 single errors, 741 distinct pairs, all retry policy inputs.
+Scope: combinational ECC and policy only. No temporal or CPU equivalence claim.

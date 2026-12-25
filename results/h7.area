@@ -1,0 +1,51 @@
+=== design hierarchy ===
+
+   core                              1
+     $paramod\alu\CHECK=s32'00000000000000000000000000000001      1
+     alu                             1
+     decode                          1
+     policy                          1
+
+   Number of wires:              12037
+   Number of wire bits:          16613
+   Number of public wires:         190
+   Number of public wire bits:    4707
+   Number of ports:                 40
+   Number of port bits:            771
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              12057
+     AND2_X1                       154
+     AND3_X1                      1064
+     AND4_X1                        26
+     AOI211_X1                     213
+     AOI21_X1                     1631
+     AOI221_X1                     118
+     AOI222_X1                     332
+     AOI22_X1                      485
+     DFF_X1                       1466
+     INV_X1                        513
+     MUX2_X1                      1541
+     NAND2_X1                      684
+     NAND3_X1                      226
+     NAND4_X1                      127
+     NOR2_X1                       627
+     NOR3_X1                      1214
+     NOR4_X1                        66
+     OAI211_X1                     114
+     OAI21_X1                      584
+     OAI221_X1                      92
+     OAI222_X1                       4
+     OAI22_X1                       31
+     OAI33_X1                       55
+     OR2_X1                        133
+     OR3_X1                         53
+     OR4_X1                         43
+     XNOR2_X1                      301
+     XOR2_X1                       160
+
+   Chip area for top module '\core': 19873.924000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+9. 

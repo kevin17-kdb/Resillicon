@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ReSilicon • Reliability lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #080e17;
+      color: #eef4ff;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+      --mint: #59e5c6;
+      --blue: #83acff;
+      --edge: #233246;
+      --sub: #99acc2;
+    }
+    header {
+      background: #0c1420;
+      border-bottom: 1px solid var(--edge);
+    }
+    main,
+    .nav {
+      width: min(1220px, 92%);
+      margin: auto;
+    }
+    .nav,
+    .flex,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav {
+      min-height: 74px;
+      gap: 28px;
+    }
+    .brand {
+      font-size: 22px;
+      letter-spacing: -1px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 18px;
+    }
+    .brand i {
+      width: 25px;
+      height: 25px;
+      border: 5px double var(--mint);
+      transform: rotate(45deg);
+      border-radius: 6px;
+    }
+    a {
+      color: var(--sub);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    a:hover,
+    a.on,
+    b,
+    .good {
+      color: var(--mint);
+    }
+    .row {
+      justify-content: space-between;
+    }
+    .push {
+      margin-left: auto;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: #101e30;
+      border: 1px solid #344961;
+      border-radius: 8px;
+      padding: 9px 13px;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--mint);
+    }
+    button.accent {
+      background: var(--mint);
+      color: #06251f;
+      font-weight: 650;
+      border: none;
+    }
+    main {
+      padding: 28px 0 50px;
+    }
+    .hero,
+    .box,
+    .stat {
+      background: #101a29;
+      border: 1px solid var(--edge);
+      border-radius: 16px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 38px;
+      background:
+        radial-gradient(ellipse at 79% 50%, #16404b, transparent 44%),
+        linear-gradient(105deg, #111e31, #0a1624);
+    }
+    .hero svg {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 51%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero div {
+      position: relative;
+      max-width: 52%;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 55px);
+      letter-spacing: -0.055em;
+      line-height: 1.09;
+      margin: 16px 0;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.55px;
+    }
+    p,
+    .sub,
+    small {
+      color: var(--sub);
+    }
+    p {
+      max-width: 670px;
+      margin: 6px 0 20px;
+    }
+    small,
+    .mono,
+    td,
+    .eyebrow {
+      font:
+        13px/1.55 ui-monospace,
+        Consolas,
+        monospace;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+    .stats,
+    .pipe,
+    .split {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 18px 0;
+    }
+    .stat,
+    .box {
+      padding: 22px;
+    }
+    .stat strong {
+      font-size: 31px;
+      display: block;
+      letter-spacing: -1.3px;
+      margin: 6px 0;
+    }
+    .split {
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .box {
+      margin-top: 16px;
+      min-width: 0;
+    }
+    .split .box {
+      margin: 0;
+    }
+    .pipe {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .step {
+      background: #14253a;
+      border: 1px solid #263c56;
+      border-radius: 10px;
+      padding: 18px 12px;
+    }
+    .step strong {
+      display: block;
+      margin: 8px 0;
+      font-size: 19px;
+    }
+    .step.hot {
+      background: #412e25;
+      border-color: #faad64;
+    }
+    .bad,
+    .hot strong {
+      color: #ffb77c;
+    }
+    input[type="range"] {
+      accent-color: var(--mint);
+      flex: 1;
+      min-width: 120px;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+      text-align: left;
+    }
+    td,
+    th {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--edge);
+    }
+    th {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+    .scroll {
+      overflow: auto;
+      max-height: 540px;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #101a29;
+    }
+    .bar {
+      background: #253448;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 9px;
+      margin: 8px 0 16px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #5097e6, #59e5c6);
+    }
+    label {
+      color: var(--sub);
+      font-size: 13px;
+    }
+    label input {
+      display: block;
+      color: white;
+      width: 140px;
+      margin-top: 5px;
+    }
+    .call {
+      background: #102e31;
+      border: 1px solid #205152;
+      padding: 16px;
+      border-radius: 10px;
+      margin: 18px 0;
+      color: #90f2d7;
+    }
+    footer {
+      margin-top: 24px;
+      color: var(--sub);
+      font-size: 13px;
+    }
+    @media (max-width: 850px) {
+      .nav {
+        gap: 14px;
+        padding: 14px 0;
+      }
+      .brand {
+        width: 100%;
+      }
+      .push {
+        margin: 0;
+      }
+      .stats,
+      .split {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero {
+        padding: 24px;
+      }
+      .hero div {
+        max-width: 65%;
+      }
+      .hero svg {
+        right: -10%;
+      }
+      .pipe {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .hero div {
+        max-width: 100%;
+      }
+      .hero svg {
+        display: none;
+      }
+      .split {
+        grid-template-columns: 1fr;
+      }
+      .stat,
+      .box {
+        padding: 14px;
+      }
+      .stat strong {
+        font-size: 24px;
+      }
+      .pipe {
+        gap: 6px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav a {
+        font-size: 13px;
+      }
+      .step {
+        padding: 10px;
+      }
+      .stats {
+        gap: 8px;
+      }
+    }
+  </style>
+  <header>
+    <div class="nav">
+      <span class="brand"><i></i>ReSilicon</span><a href="#overview">Overview</a
+      ><a href="#replay">Pipeline</a><a href="#faults">Faults</a
+      ><a href="#isa">ISA tests</a><a href="#design">Optimizer</a
+      ><button class="push" id="save">↓ Export CSV</button>
+    </div>
+  </header>
+  <main>
+    <div id="app"></div>
+    <footer>
+      ReSilicon 1.0 &nbsp; / &nbsp; Offline RTL evidence &nbsp; · &nbsp;
+      Nangate45 typical, ideal wires, 10 ns &nbsp; · &nbsp; Estimates exclude
+      external memories and routing.
+    </footer>
+  </main>
+  <script>
+    const D = __DATA__,
+      $ = (id) => document.getElementById(id),
+      names = {
+        0: "Baseline",
+        1: "Dual ALU",
+        3: "ALU + control",
+        7: "ALU + control + ECC",
+        8: "TMR only",
+        15: "Full protection",
+      },
+      full = D.ppa.find((d) => d.h == 15),
+      base = D.ppa[0],
+      cases = D.rows.filter((r) => r.h == 15),
+      clean = D.isa.find((r) => r.h == 15),
+      kinds = [...new Set(cases.map((r) => r.kind))];
+    let visible = [],
+      timer,
+      H = 15,
+      kind = "Pulse",
+      cycle = 0;
+    const opts = (list, s) =>
+        list
+          .map(
+            (v) =>
+              "<option " + (s == v ? "selected" : "") + ">" + v + "</option>",
+          )
+          .join(""),
+      config = () =>
+        '<select aria-label="Configuration" id=cfg>' +
+        D.ppa
+          .map(
+            (d) =>
+              "<option value=" +
+              d.h +
+              " " +
+              (H == d.h ? "selected" : "") +
+              ">" +
+              names[d.h] +
+              "</option>",
+          )
+          .join("") +
+        "</select>";
+    function chip() {
+      let paths = "",
+        pins = "",
+        tiles = "";
+      for (let i = 0; i < 22; i++) {
+        let x = 12 + 8 * i,
+          j = 25 + Math.abs(i - 10) * 4;
+        paths +=
+          '<path d="M' +
+          x +
+          " 0 v-" +
+          j +
+          " l" +
+          (i < 11 ? -1 : 1) * 34 +
+          ' -34 v-110" stroke="' +
+          (i % 4 ? "#326275" : "#53dfca") +
+          '"/><circle cx="' +
+          x +
+          '" cy="-' +
+          j +
+          '" r="1.8" fill="#74edd5"/>';
+        pins +=
+          '<rect x="' +
+          x +
+          '" y="-7" width="4" height="11" rx="1" fill="#7ca8c0"/>';
+      }
+      for (let i = 0; i < 12; i++)
+        for (let j = 0; j < 12; j++)
+          tiles +=
+            '<rect x="' +
+            (22 + i * 13) +
+            '" y="' +
+            (22 + j * 13) +
+            '" width="11" height="11" fill="' +
+            ["#267580", "#225064", "#376185", "#259895"][(i * 7 + j * j) % 4] +
+            '"/>';
+      return (
+        '<svg viewBox="0 0 530 310"><defs><g id="side" fill="none" stroke-width=".85">' +
+        paths +
+        pins +
+        '</g><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#519598"/><stop offset=".6" stop-color="#182c42"/><stop offset="1" stop-color="#3a5f7f"/></linearGradient></defs><g transform="translate(265 155) scale(1 .78) rotate(-35) translate(-100 -100)">' +
+        [0, 90, 180, 270]
+          .map(
+            (n) => '<use href="#side" transform="rotate(' + n + ' 100 100)"/>',
+          )
+          .join("") +
+        '<rect width="200" height="200" rx="12" fill="url(#metal)" stroke="#80edd7" stroke-width="2"/><rect x="10" y="10" width="180" height="180" rx="8" fill="#0c2335"/>' +
+        tiles +
+        '<rect x="40" y="53" width="120" height="94" rx="5" fill="#0e2133" stroke="#73f5ce" stroke-width="2"/><text x="100" y="103" text-anchor="middle" fill="#e9ffff" font-family="monospace" font-size="26" font-weight="bold">RV32I</text><text x="100" y="123" text-anchor="middle" fill="#75dfce" font-family="monospace" font-size="10" letter-spacing="2">ReSilicon</text></g></svg>'
+      );
+    }
+    function table(cols, rows) {
+      return (
+        "<div class=scroll><table><thead><tr>" +
+        cols.map((c) => "<th>" + c + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        rows
+          .map(
+            (row) =>
+              "<tr>" + row.map((v) => "<td>" + v + "</td>").join("") + "</tr>",
+          )
+          .join("") +
+        "</tbody></table></div>"
+      );
+    }
+    function bar(a, b) {
+      return (
+        '<div class=bar><i style="width:' + (100 * a) / b + '%"></i></div>'
+      );
+    }
+    function overview() {
+      visible = cases;
+      $("app").innerHTML =
+        "<section class=hero>" +
+        chip() +
+        '<div><span class=eyebrow>● &nbsp; Fault tolerance &nbsp; / &nbsp; RV32I</span><h1>When a bit flips,<br>what survives?</h1><p>Follow a fault through a five-stage processor. Inspect the retry, check what reached memory, and compare the cost of protection.</p><button class=accent onclick="location.hash=\'replay\'">▶ &nbsp; Replay a fault</button> &nbsp; <a href="#design">Compare designs →</a></div></section><div class=stats>' +
+        [
+          [
+            "ISA programs",
+            D.isa.length + " / " + D.isa.length,
+            "6 configurations",
+          ],
+          [
+            "Full protection",
+            full.safe + " / " + full.total,
+            "Expected fault responses",
+          ],
+          [
+            "Transient retry",
+            "+" + (cases[0].cycles - clean.cycles) + " cycle",
+            "ADD at PC 0x08",
+          ],
+          [
+            "Mapped area",
+            (full.area / base.area).toFixed(2) + "×",
+            "Full vs. baseline",
+          ],
+        ]
+          .map(
+            ([a, b, c]) =>
+              "<div class=stat><span class=sub>" +
+              a +
+              "</span><strong>" +
+              b +
+              "</strong><small>" +
+              c +
+              "</small></div>",
+          )
+          .join("") +
+        "</div><div class=split><section class=box><h2>Protection by design</h2><p>Cases matching clean execution or verified containment</p>" +
+        D.ppa
+          .map(
+            (d) =>
+              "<div class=row>" +
+              names[d.h] +
+              "<small>" +
+              d.safe +
+              " / " +
+              d.total +
+              "</small></div>" +
+              bar(d.safe, d.total),
+          )
+          .join("") +
+        "</section><section class=box><h2>Full protection</h2><p>Outcomes across the injected cases</p>" +
+        ["Recovered", "Safe halt", "ECC trap", "Unchanged"]
+          .map(
+            (o) =>
+              "<div class=row>" +
+              o +
+              "<b>" +
+              cases.filter((r) => r.outcome == o).length +
+              "</b></div>" +
+              bar(cases.filter((r) => r.outcome == o).length, cases.length),
+          )
+          .join("") +
+        "<small>Unchanged includes masked stuck bits. Counts apply only to this workload and fault model.</small></section></div>";
+    }
+    function replay() {
+      let t = D.traces[kind];
+      visible = t.map((r) =>
+        Object.fromEntries(
+          [
+            "cycle",
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB",
+            "IDvalid",
+            "EXvalid",
+            "MEMvalid",
+            "WBvalid",
+            "events",
+            "tries",
+          ].map((k, i) => [k, r[i]]),
+        ),
+      );
+      cycle = Math.max(
+        0,
+        t.findIndex((r) => parseInt(r[10], 16) & 31),
+      );
+      $("app").innerHTML =
+        '<div class=row><h2>Pipeline replay</h2><select id=sel aria-label="Fault">' +
+        opts(Object.keys(D.traces), kind) +
+        '</select></div><p>Recorded full-protection trace · bit 0 · cycle values sampled before the rising edge</p><div class=box><div id=frame></div><div class=flex><button id=play class=accent>▶ Play</button><button id=back>−</button><input aria-label="Cycle" type=range id=slide min=0 max=' +
+        (t.length - 1) +
+        "><button id=next>+</button><small id=count></small></div></div><div class=box><h2>Instruction stream</h2><div id=listing></div></div>";
+      let code = [
+        "ADDI x1, x0, 5",
+        "ADDI x2, x0, 7",
+        "ADD x3, x1, x2",
+        "SW x3, 0(x0)",
+        "LW x4, 0(x0)",
+        "ADDI x5, x4, -2",
+        "SW x5, 4(x0)",
+        "EBREAK",
+      ];
+      function draw() {
+        let r = t[cycle],
+          e = parseInt(r[10], 16);
+        $("slide").value = cycle;
+        $("count").textContent = cycle + 1 + " / " + t.length;
+        $("frame").innerHTML =
+          "<span class=eyebrow>Cycle " +
+          r[0] +
+          " &nbsp; / &nbsp; retry count " +
+          r[11] +
+          "</span><div class=pipe>" +
+          ["Fetch", "Decode", "Execute", "Memory", "Writeback"]
+            .map((v, i) => {
+              let pc = parseInt(r[i + 1], 16),
+                on = !i || +r[5 + i];
+              return (
+                '<div class="step ' +
+                (i == 2 && e ? "hot" : "") +
+                '"><small>0' +
+                (i + 1) +
+                " / " +
+                v +
+                "</small><strong>" +
+                (on ? (code[pc / 4] || "Padding").split(" ")[0] : "Bubble") +
+                "</strong><small>" +
+                (on ? "PC 0x" + pc.toString(16) : "—") +
+                "</small></div>"
+              );
+            })
+            .join("") +
+          "</div><div class=call>" +
+          ([
+            "ALU mismatch",
+            "Control mismatch",
+            "Corrected instruction",
+            "Uncorrectable instruction",
+            "Register scrub",
+            "Trap",
+          ]
+            .filter((_, i) => (e >> i) & 1)
+            .join(" · ") || "No fault signal") +
+          (e & 3 ? (+r[11] == 2 ? " → Safe halt" : " → Hold and retry") : "") +
+          "</div>";
+        $("listing").innerHTML = table(
+          ["PC", "Assembly", "Stage"],
+          code.map((s, i) => [
+            "0x" + (4 * i).toString(16),
+            s,
+            ["IF", "ID", "EX", "MEM", "WB"]
+              .filter(
+                (_, j) => (!j || +r[j + 5]) && parseInt(r[j + 1], 16) == 4 * i,
+              )
+              .join(" "),
+          ]),
+        );
+      }
+      function stop() {
+        clearInterval(timer);
+        $("play").textContent = "▶ Play";
+        timer = null;
+      }
+      $("sel").onchange = (e) => {
+        stop();
+        kind = e.target.value;
+        replay();
+      };
+      $("slide").oninput = (e) => {
+        cycle = +e.target.value;
+        draw();
+      };
+      $("back").onclick = () => {
+        cycle = Math.max(0, cycle - 1);
+        draw();
+      };
+      $("next").onclick = () => {
+        cycle = Math.min(t.length - 1, cycle + 1);
+        draw();
+      };
+      $("play").onclick = () => {
+        if (timer) return stop();
+        if (cycle == t.length - 1) cycle = 0;
+        draw();
+        $("play").textContent = "Ⅱ Pause";
+        timer = setInterval(() => {
+          if (cycle >= t.length - 1) return stop();
+          cycle++;
+          draw();
+        }, 600);
+      };
+      draw();
+    }
+    function browse(isa) {
+      $("app").innerHTML =
+        "<div class=row><h2>" +
+        (isa ? "Architectural checks" : "Fault campaigns") +
+        "</h2><div class=flex>" +
+        config() +
+        (isa
+          ? ""
+          : '<select id=filter aria-label="Fault class">' +
+            opts(["All faults", ...kinds]) +
+            "</select>") +
+        "</div></div><p>" +
+        (isa
+          ? "Each passing run matches registers, RAM, store transactions, retirement PCs and trap state. EBREAK ends most tests with cause 3."
+          : "The same injections run on all designs. Diverged includes mismatches in registers, memory, store events, retirement or trap state.") +
+        "</p><div class=box><div id=summary></div><div id=list></div></div>";
+      function render() {
+        H = +$("cfg").value;
+        visible = (isa ? D.isa : D.rows).filter(
+          (r) =>
+            r.h == H &&
+            (isa || !$("filter").selectedIndex || r.kind == $("filter").value),
+        );
+        $("summary").innerHTML =
+          "<p>" + visible.length + " runs · " + names[H] + "</p>";
+        $("list").innerHTML = isa
+          ? table(
+              [
+                "Program",
+                "Result",
+                "Cycles",
+                "Retired",
+                "Stores",
+                "Traps",
+                "Cause",
+              ],
+              visible.map((r) => [
+                r.name,
+                "<b>Pass</b>",
+                r.cycles,
+                r.retired,
+                r.stores,
+                r.traps,
+                r.cause,
+              ]),
+            )
+          : table(
+              [
+                "Fault",
+                "Bit",
+                "Outcome",
+                "Cycles",
+                "Retries",
+                "Scrubs",
+                "ECC fixes",
+                "Stores",
+                "Cause",
+              ],
+              visible.map((r) => [
+                r.kind,
+                r.bit,
+                '<span class="' +
+                  (r.outcome.startsWith("Diverged") || r.outcome == "Timeout"
+                    ? "bad"
+                    : "good") +
+                  '">' +
+                  r.outcome +
+                  "</span>",
+                r.cycles,
+                r.retries,
+                r.scrubs,
+                r.fixes,
+                r.stores,
+                r.cause,
+              ]),
+            );
+      }
+      $("cfg").onchange = render;
+      if (!isa) $("filter").onchange = render;
+      render();
+    }
+    function design() {
+      visible = D.ppa;
+      $("app").innerHTML =
+        "<h2>Selective hardening</h2><p>Set budgets for the six measured designs. Selection favors correct or contained cases, then completed workloads, lower area, more slack and lower power.</p><div class=box><div class=flex>" +
+        [
+          ["Area ceiling (µm²)", 45000],
+          ["Minimum slack (ns)", 0],
+          ["Power ceiling (mW)", 8],
+        ]
+          .map(
+            ([n, v], i) =>
+              "<label>" +
+              n +
+              "<input id=b" +
+              i +
+              " type=number step=any value=" +
+              v +
+              "></label>",
+          )
+          .join("") +
+        "</div><div id=winner class=call></div><div id=designs></div></div><p>◆ marks a Pareto-efficient design across the five criteria. Negative slack misses 10 ns. Vectorless power uses assumed switching activity. The baseline includes fault-injection ports.</p>";
+      function update() {
+        let valid = (d) =>
+            d.area <= +$("b0").value &&
+            d.slack >= +$("b1").value &&
+            d.mW <= +$("b2").value,
+          win = D.ppa
+            .filter(valid)
+            .sort(
+              (a, b) =>
+                b.safe - a.safe ||
+                b.complete - a.complete ||
+                a.area - b.area ||
+                b.slack - a.slack ||
+                a.mW - b.mW,
+            )[0];
+        $("winner").textContent = win
+          ? "Selected · " +
+            names[win.h] +
+            "  —  " +
+            win.safe +
+            " / " +
+            win.total +
+            " clean or contained, " +
+            win.complete +
+            " completed"
+          : "No design fits these limits";
+        $("designs").innerHTML = table(
+          [
+            "Design",
+            "Area µm²",
+            "Cells",
+            "Slack ns",
+            "Power mW",
+            "Safe",
+            "Completed",
+            "Fits",
+          ],
+          D.ppa.map((d) => [
+            (d.pareto ? "◆ " : "") + names[d.h],
+            d.area.toFixed(1),
+            d.cells,
+            '<span class="' +
+              (d.slack < 0 ? "bad" : "good") +
+              '">' +
+              d.slack +
+              "</span>",
+            d.mW.toFixed(2),
+            d.safe,
+            d.complete,
+            valid(d) ? "Yes" : "No",
+          ]),
+        );
+      }
+      document.querySelectorAll("input").forEach((e) => (e.oninput = update));
+      update();
+    }
+    function route() {
+      clearInterval(timer);
+      timer = null;
+      let page = location.hash.slice(1) || "overview";
+      document
+        .querySelectorAll(".nav a")
+        .forEach((a) => a.classList.toggle("on", a.hash == "#" + page));
+      (
+        ({
+          overview,
+          replay,
+          isa: () => browse(true),
+          faults: () => browse(false),
+          design,
+        })[page] || overview
+      )();
+      scrollTo(0, 0);
+    }
+    $("save").onclick = () => {
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob(
+          [
+            [
+              Object.keys(visible[0]).join(","),
+              ...visible.map((r) =>
+                Object.values(r)
+                  .map((v) =>
+                    JSON.stringify(
+                      typeof v == "object" ? JSON.stringify(v) : v,
+                    ).replaceAll('\\"', '""'),
+                  )
+                  .join(","),
+              ),
+            ].join("\n"),
+          ],
+          { type: "text/csv" },
+        ),
+      );
+      a.download =
+        "ReSilicon-" + (location.hash.slice(1) || "overview") + ".csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 500);
+    };
+    onhashchange = route;
+    route();
+  </script>
+</html>

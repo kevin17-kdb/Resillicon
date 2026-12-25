@@ -1,0 +1,109 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+OpenSTA> read_liberty Nangate.lib
+OpenSTA> read_verilog build/h1.v
+OpenSTA> link_design core
+OpenSTA> create_clock -period 10 [get_ports clk]
+OpenSTA> 
+<uction* rdata* flip* force* rf_* ctrl_flip* lane*}]
+OpenSTA> set_output_delay 0.2 -clock clk [all_outputs]
+OpenSTA> report_checks -path_delay max
+Startpoint: ctrl_flip[11] (input port clocked by clk)
+Endpoint: _19452_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.20    0.20 v input external delay
+   0.00    0.20 v ctrl_flip[11] (in)
+   0.06    0.26 v _09932_/Z (XOR2_X1)
+   0.14    0.40 v _09935_/ZN (OR4_X1)
+   0.06    0.46 ^ _09936_/ZN (NOR2_X1)
+   0.04    0.50 v _09969_/ZN (NAND2_X1)
+   0.39    0.89 ^ _17855_/ZN (NAND2_X1)
+   0.05    0.94 v _17862_/ZN (AOI22_X1)
+   0.90    1.84 ^ _17863_/ZN (AOI21_X1)
+   0.55    2.39 v primary/_0971_/ZN (INV_X1)
+   0.20    2.58 ^ primary/_1135_/ZN (AOI221_X1)
+   0.03    2.61 v primary/_1136_/ZN (NOR3_X1)
+   0.06    2.67 ^ primary/_1137_/ZN (OAI21_X1)
+   0.03    2.71 v primary/_1138_/ZN (AOI21_X1)
+   0.06    2.76 ^ primary/_1139_/ZN (OAI21_X1)
+   0.03    2.79 v primary/_1140_/ZN (AOI21_X1)
+   0.05    2.85 ^ primary/_1141_/ZN (OAI21_X1)
+   0.03    2.87 v primary/_1142_/ZN (AOI21_X1)
+   0.05    2.93 ^ primary/_1143_/ZN (OAI21_X1)
+   0.03    2.96 v primary/_1144_/ZN (AOI21_X1)
+   0.05    3.01 ^ primary/_1145_/ZN (OAI21_X1)
+   0.03    3.04 v primary/_1146_/ZN (AOI21_X1)
+   0.05    3.09 ^ primary/_1147_/ZN (OAI21_X1)
+   0.03    3.12 v primary/_1148_/ZN (AOI21_X1)
+   0.06    3.18 ^ primary/_1149_/ZN (OAI21_X1)
+   0.03    3.21 v primary/_1150_/ZN (AOI21_X1)
+   0.07    3.28 ^ primary/_1152_/ZN (OAI22_X1)
+   0.03    3.31 v primary/_1153_/ZN (AOI21_X1)
+   0.06    3.37 ^ primary/_1154_/ZN (OAI21_X1)
+   0.03    3.40 v primary/_1155_/ZN (AOI21_X1)
+   0.06    3.46 ^ primary/_1156_/ZN (OAI21_X1)
+   0.03    3.49 v primary/_1157_/ZN (AOI21_X1)
+   0.06    3.55 ^ primary/_1158_/ZN (OAI21_X1)
+   0.03    3.58 v primary/_1159_/ZN (AOI21_X1)
+   0.05    3.63 ^ primary/_1160_/ZN (OAI21_X1)
+   0.03    3.66 v primary/_1161_/ZN (AOI21_X1)
+   0.07    3.73 ^ primary/_1162_/ZN (AOI21_X1)
+   0.05    3.78 v primary/_1164_/ZN (AOI221_X1)
+   0.06    3.83 ^ primary/_1173_/ZN (AOI22_X1)
+   0.03    3.86 v primary/_1253_/ZN (AOI221_X1)
+   0.05    3.91 ^ primary/_1254_/ZN (OAI21_X1)
+   0.05    3.96 ^ _09955_/Z (XOR2_X1)
+   0.03    4.00 v _09956_/ZN (AOI21_X1)
+   0.07    4.07 ^ _09961_/ZN (OAI21_X1)
+   0.01    4.08 v _09962_/ZN (INV_X1)
+   0.03    4.11 ^ _09963_/ZN (AOI21_X1)
+   0.01    4.12 v _10038_/ZN (NOR2_X1)
+   0.03    4.15 ^ _10039_/ZN (OAI21_X1)
+   0.01    4.16 v _10040_/ZN (INV_X1)
+   0.03    4.19 v _11509_/ZN (AND2_X1)
+   0.03    4.22 ^ _11510_/ZN (NAND2_X1)
+   0.29    4.51 v _11528_/ZN (NAND3_X1)
+   1.08    5.60 ^ _11532_/ZN (OAI21_X1)
+   0.15    5.75 v _17366_/ZN (OAI221_X1)
+   0.93    6.68 ^ _17681_/ZN (AOI21_X1)
+  -0.02    6.66 v _17689_/ZN (OAI21_X1)
+   0.08    6.74 ^ _17690_/ZN (AOI21_X1)
+   0.00    6.74 ^ _19452_/D (DFF_X1)
+           6.74   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+   0.00   10.00   clock reconvergence pessimism
+          10.00 ^ _19452_/CK (DFF_X1)
+  -0.04    9.96   library setup time
+           9.96   data required time
+---------------------------------------------------------
+           9.96   data required time
+          -6.74   data arrival time
+---------------------------------------------------------
+           3.22   slack (MET)
+
+
+OpenSTA> report_power
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power
+----------------------------------------------------------------
+Sequential             1.58e-03   8.74e-05   1.16e-04   1.78e-03  44.9%
+Combinational          1.50e-03   3.97e-04   2.94e-04   2.19e-03  55.1%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.08e-03   4.85e-04   4.09e-04   3.97e-03 100.0%
+                          77.5%      12.2%      10.3%
+OpenSTA> exit
+Saving command history

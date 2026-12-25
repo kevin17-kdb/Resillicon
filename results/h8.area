@@ -1,0 +1,50 @@
+=== design hierarchy ===
+
+   core                              1
+     alu                             1
+     decode                          1
+     policy                          1
+
+   Number of wires:              25026
+   Number of wire bits:          32358
+   Number of public wires:         280
+   Number of public wire bits:    7553
+   Number of ports:                 36
+   Number of port bits:            671
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              24921
+     AND2_X1                       375
+     AND3_X1                      3019
+     AND4_X1                        23
+     AOI211_X1                     247
+     AOI21_X1                     3982
+     AOI221_X1                     158
+     AOI222_X1                     294
+     AOI22_X1                      433
+     DFF_X1                       3446
+     INV_X1                        442
+     MUX2_X1                      1402
+     NAND2_X1                     1473
+     NAND3_X1                      256
+     NAND4_X1                      343
+     NOR2_X1                      1757
+     NOR3_X1                      3133
+     NOR4_X1                       565
+     OAI211_X1                     128
+     OAI21_X1                      916
+     OAI221_X1                     145
+     OAI222_X1                      11
+     OAI22_X1                       44
+     OAI33_X1                       12
+     OR2_X1                        284
+     OR3_X1                         33
+     OR4_X1                         48
+     XNOR2_X1                     1043
+     XOR2_X1                       909
+
+   Chip area for top module '\core': 41308.204000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+9. 
